@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #f8fafc;
+    color: #14151c;
+    font-family: var(--font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ink-outline-text {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px #14151c;
+}
+
+@keyframes colours-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(3deg);
+  }
+}
+
+@keyframes colours-fighter-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes colours-fighter-hero-bounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-9px) scale(1.025);
+  }
+}
+
+@keyframes colours-burst-pop {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.88) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-ink-float {
+  animation: colours-float 5.2s ease-in-out infinite;
+}
+
+.animate-fighter-bob {
+  animation: colours-fighter-bob 3.2s ease-in-out infinite;
+}
+
+.animate-fighter-hero-bounce {
+  animation: colours-fighter-hero-bounce 2.2s ease-in-out infinite;
+}
+
+.animate-comic-burst-pop {
+  animation: colours-burst-pop 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.comic-halftone-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.comic-halftone-light {
+  background-image: radial-gradient(rgba(20, 21, 28, 0.07) 1.4px, transparent 1.4px);
+  background-size: 14px 14px;
+}
+
+@keyframes colours-dialogue-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes colours-typewriter-caret {
+  0%, 48% {
+    opacity: 1;
+  }
+  52%, 100% {
+    opacity: 0.12;
+  }
+}
+
+.animate-dialogue-slide-in {
+  animation: colours-dialogue-slide-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-typewriter-caret {
+  animation: colours-typewriter-caret 640ms steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ink-float,
+  .animate-fighter-bob,
+  .animate-fighter-hero-bounce,
+  .animate-comic-burst-pop,
+  .animate-dialogue-slide-in,
+  .animate-typewriter-caret {
+    animation: none;
+  }
+}

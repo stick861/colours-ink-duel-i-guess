@@ -1,0 +1,6 @@
+{
+  "name": "COLOURS: Ink Duel",
+  "description": "Fast, tactile 2D fighting-game combat engine set in the COLOURS universe with Hollow Knight mobility, combo cancels, parries, and hitbox inspection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
